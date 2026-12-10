@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Chrome extension (Manifest V3, plain JavaScript ES modules, no build step, no dependencies). It searches Miami University Libraries' OneSearch (Ex Libris Primo NDE) for text the user has highlighted. Results open in a new tab next to the current one.
+
+## Commands
+
+- Run tests: `node tests/detect.test.mjs`. This is a single self-contained script: it prints a PASS/FAIL line per case and exits 1 on any failure. There is no test framework, so to add a case, append an entry to the `cases` array (`[input, expectedKind, expectedTitleOrTermsSubstring, expectedAuthor]`).
+- Run the extension: open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick the repo root. After editing `background.js`, click the reload icon on the extension card; popup and options changes show up the next time they open.
+- There is no lint or build. The files ship as-is (`tests/` doesn't need to go in the store package).
+
+## Architecture
+
+There are three entry points, all built on the same `lib/` modules:
+- `background.js`: the service worker (`"type": "module"`). It builds the right-click submenu on install/startup and handles the `search-selection` command (Alt+Shift+L). `_execute_action` (Alt+Shift+O) opens the popup and is handled by Chrome.
+- `popup/popup.js`: reads the selection into a textarea, shows a live "Will search: …" preview from `analyze()`, and lets the user choose mode, scope and filters.
+- `options/options.js`: edits the settings stored in `chrome.storage.sync`.
+
+All three follow the same pipeline: **text → `analyze()` → plan → `buildSearchUrl()` → `chrome.tabs.create`**.
+
+- `lib/detect.js`, `analyze(text, mode)`: returns a plan `{kind, terms?, clauses?, summary}`. In `smart` mode, detection runs in this fixed order: DOI → ISBN (checksum-validated) → ISSN (checksum-validated) → citation (APA/MLA/Chicago, parsed into a title clause plus the first author's surname) → citation keywords (years, volumes and pages removed) → plain keywords. `title`/`author` modes skip detection. A plan carries either `terms` (basic search) or `clauses` (advanced search).
+- `lib/primo.js`: the only place that knows Primo's URL format. It holds the base URL, the view ID (`vid`), the `SCOPES` table (tab/search_scope pairs ported from `primoScopeSwitch()` in the library website's `SearchBox.astro`; `inMenu` controls which scopes appear in the right-click menu) and the field codes (`author` → `creator`). If the NDE view ID changes, edit only this file.
+- `lib/selection.js`: injects a function with `chrome.scripting.executeScript` (using `activeTab`, with no host permissions) to read the selection, including text selected inside input/textarea fields. It returns `""` on pages where injection isn't allowed (chrome://, the Web Store, the PDF viewer).
+- `lib/settings.js`: defines `DEFAULTS` and the get/save helpers. `defaultScope` and the filters apply to the right-click menu and the shortcut. When `rememberPopup` is on, the popup restores `popupLast` instead.
+
+## Primo NDE URL rules (verified against the live site, 2026-12-08)
+
+- Basic search: `query=<plain text>`. Do **not** use the classic `any,contains,` prefix, because NDE treats it as literal search words.
+- Advanced search: `query=title,contains,X,AND;creator,contains,Y&mode=advanced`. Because `,` and `;` are delimiters, `cleanTerm()` replaces them with spaces in user text (and caps terms at 400 characters).
+- `pcAvailability=true` is the correct spelling (the website's `SearchBox.astro` has the typo `pcAvailabilty`).
+- Filters: `facet=tlevel,include,online_resources` and `facet=tlevel,include,peer_reviewed`.
+- "Everything" deliberately uses `search_scope=MyInst_and_CI` (to match the library website), not NDE's `everythingPlus`.
+- There is no `pfilter` format filter yet. A Crossref DOI lookup is planned for the next version.
+
+## Constraints
+
+- Permissions are limited to `contextMenus`, `storage`, `activeTab` and `scripting`, with **no host permissions**. Keep it that way.
+- The icons are placeholders and must not use University marks. The publisher (`author` in `manifest.json`) is still to be decided.
