@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Miami OneSearch</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <form id="search-form" role="search" aria-labelledby="heading">
+    <header>
+      <h1 id="heading">Miami OneSearch</h1>
+    </header>
+
+    <label for="terms" class="label">Search for</label>
+    <textarea id="terms" rows="3" placeholder="Title, author, citation, DOI or ISBN" autofocus></textarea>
+    <p id="detected" class="detected" aria-live="polite"></p>
+
+    <div class="row">
+      <div class="field">
+        <label for="mode" class="label">As</label>
+        <select id="mode">
+          <option value="smart">Auto-detect</option>
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+        </select>
+      </div>
+      <div class="field grow">
+        <label for="scope" class="label">In</label>
+        <select id="scope"></select>
+      </div>
+    </div>
+
+    <fieldset class="filters">
+      <legend class="visually-hidden">Filters</legend>
+      <label><input type="checkbox" id="onlineOnly" /> Available online</label>
+      <label><input type="checkbox" id="peerReviewed" /> Peer reviewed (scholarly)</label>
+    </fieldset>
+
+    <button type="submit" id="go">Search</button>
+
+    <footer>
+      <a href="https://ohiolink-mu.primo.exlibrisgroup.com/nde/search?vid=01OHIOLINK_MU:MU_NDE26&lang=en&mode=advanced"
+        target="_blank" rel="noopener">Advanced Search</a>
+      <a href="https://www.lib.miamioh.edu/" target="_blank" rel="noopener">Miami Libraries homepage</a>
+      <a href="#" id="open-options">Settings</a>
+    </footer>
+  </form>
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>

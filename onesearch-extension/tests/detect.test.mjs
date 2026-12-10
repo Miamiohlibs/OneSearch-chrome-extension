@@ -1,0 +1,55 @@
+// Run: node tests/detect.test.mjs
+import { analyze } from "../lib/detect.js";
+import { buildSearchUrl } from "../lib/primo.js";
+
+const cases = [
+  // [input, expected kind, expected title (substring) or terms, expected author]
+  ["Freakonomics", "keywords"],
+  ["Toni Morrison", "keywords"],
+  ["https://doi.org/10.1038/nature14539", "doi", "10.1038/nature14539"],
+  ["LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539", "doi", "10.1038/nature14539"],
+  ["ISBN 978-0-06-073133-5", "isbn", "9780060731335"],
+  ["0060731338", "isbn", "0060731338"],
+  ["ISSN: 0028-0836", "issn", "0028-0836"],
+  ["1234-5678", "keywords"], // bad checksum
+  // APA book
+  ["Levitt, S. D., & Dubner, S. J. (2005). Freakonomics: A rogue economist explores the hidden side of everything. William Morrow.", "citation", "Freakonomics: A rogue economist explores the hidden side of everything", "Levitt"],
+  // APA article, no DOI
+  ["Hart, S. (2019). Ahab's arithmetic; or, the mathematics of Moby-Dick. Journal of Humanistic Mathematics, 9(2), 4–30.", "citation", "Ahab's arithmetic", "Hart"],
+  // MLA article
+  ["Bernstein, Robin. “Dances with Things: Material Culture and the Performance of Race.” Social Text, vol. 27, no. 4, 2009, pp. 67–94.", "citation", "Dances with Things: Material Culture and the Performance of Race", "Bernstein"],
+  // MLA book with middle initial
+  ["Levitt, Steven D., and Stephen J. Dubner. Freakonomics: A Rogue Economist Explores the Hidden Side of Everything. William Morrow, 2005.", "citation", "Freakonomics", "Levitt"],
+  // Chicago bibliography book
+  ["Morrison, Toni. Beloved. New York: Knopf, 1987.", "citation", "Beloved", "Morrison"],
+  // Chicago article
+  ["Smith, John. \"The History of Ohio Canals.\" Ohio History Journal 45, no. 2 (1998): 112-130.", "citation", "The History of Ohio Canals", "Smith"],
+  // APA with n.d.
+  ["Miami University Libraries. (n.d.). Special collections and university archives. Retrieved from https://www.lib.miamioh.edu/", "citation", "Special collections and university archives"],
+  // A plain sentence should stay keywords
+  ["climate change adaptation in coastal cities", "keywords"],
+];
+
+let fail = 0;
+for (const [input, kind, expect, author] of cases) {
+  const r = analyze(input);
+  const title = r.clauses?.find((c) => c.field === "title")?.value;
+  const auth = r.clauses?.find((c) => c.field === "author")?.value;
+  const got = title || r.terms;
+  const ok = r.kind === kind && (!expect || (got || "").includes(expect)) && (!author || auth === author);
+  if (!ok) fail++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${r.kind.padEnd(17)} ${r.summary}`);
+  if (!ok) console.log(`      expected kind=${kind} title/terms~"${expect}" author=${author}  | input: ${input}`);
+}
+
+// URL builder spot checks
+const u1 = buildSearchUrl({ terms: "Freakonomics, a rogue economist" });
+const u2 = buildSearchUrl({ clauses: [{ field: "title", value: "freakonomics" }, { field: "author", value: "levitt" }], scopeId: "LibraryCatalog", onlineOnly: true });
+console.log("\n" + u1 + "\n" + u2);
+const p2 = new URL(u2).searchParams;
+const urlOk = p2.get("query") === "title,contains,freakonomics,AND;creator,contains,levitt" && p2.get("mode") === "advanced" && p2.get("tab") === "LibraryCatalog" && p2.getAll("facet").length === 1 && new URL(u1).searchParams.get("query") === "Freakonomics a rogue economist";
+console.log(urlOk ? "PASS  url builder" : "FAIL  url builder");
+if (!urlOk) fail++;
+
+console.log(`\n${cases.length + 1 - fail}/${cases.length + 1} passed`);
+process.exit(fail ? 1 : 0);
