@@ -1,13 +1,15 @@
 # Miami OneSearch – Chrome extension (v0.1.0, first draft)
 
-Highlight a title, author, citation, DOI or ISBN on any web page and search
-Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
+Highlight a title, author, citation (APA, MLA or Chicago), DOI or ISBN on any web page and search Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
 
-## Try it
+## Installation
 
-1. Unzip the folder.
-2. In Chrome, go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the unzipped folder.
-3. Pin the extension (puzzle-piece icon → pin).
+- From the [releases section](https://github.com/Miamiohlibs/OneSearch-chrome-extension/releases), download the zip file from the assets of the latest version
+- Unzip its contents to your desktop.
+- In Chrome (or other Chrome-based browser), go to [chrome://extensions](chrome://extensions)
+- Turn on Developer mode (top right corner)
+- click Load unpacked (top left), and select the unzipped folder from your desktop.
+- Pin the extension so it's visible from all webpages/browser windows  (puzzle-piece icon → pin).
 
 ## Ways to search
 
@@ -18,13 +20,18 @@ Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
 | `Alt+Shift+L` | Searches the selected text with the default settings. |
 | `Alt+Shift+O` | Opens the popup. |
 
-## Auto-detect
+## Highlighted text is searched in this order...
 
-In order: DOI → ISBN (checksum-validated) → ISSN → citation (APA, MLA, Chicago:
-title + first author's surname as an advanced search) → citation keywords with
-years, volumes and pages removed → plain keywords.
+When you highlight or copy text or a citation, the extension's javascript will scan for the following data in this order: 
 
-## Primo parameters (verified against the live NDE site, 2026-12-08)
+- DOI
+- ISBN
+- ISSN
+- citation — APA, MLA, Chicago: title + author as an advanced search
+- citation keywords with years, volumes and pages removed
+- plain keywords.
+
+## Primo parameters (verified against our NDE site, 2026-12-08)
 
 - Base: `https://ohiolink-mu.primo.exlibrisgroup.com/nde/search`, `vid=01OHIOLINK_MU:MU_NDE26`.
   The classic `/discovery/search?vid=01OHIOLINK_MU:MU` URL redirects there.
@@ -57,7 +64,11 @@ icons/               placeholder icons (not University marks)
 tests/               node tests/detect.test.mjs  (not needed in the store package)
 ```
 
-## Not in this draft
+## Potential improvements in future versions
 
-Format filter (`pfilter`), Crossref DOI lookup (next version), store listing and
-publisher details (publisher TBD: see `author` in manifest.json).
+- Ability to read additional citation formats
+- Adding ability to narrow search to specific format types– book, article, etc
+- Adding the ability to search within iframes and apps embedded within your browser.
+- Adding ability to search other OhioLink libraries via a dropdown in settings.
+- Uploading the extension to the Google store for one-click installation. Potentially pushing extension to library computers automatically.
+- Create versions of this search for Firefox and Safari.
