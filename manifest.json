@@ -3,6 +3,7 @@
   "name": "Miami OneSearch",
   "short_name": "OneSearch",
   "version": "0.1.0",
+  "version_name": "0.1.0-alpha.1",
   "description": "Highlight a title, author, citation, or DOI on any page and search Miami University Libraries' OneSearch.",
   "author": "TBD (publisher not yet decided)",
   "homepage_url": "https://www.lib.miamioh.edu/",

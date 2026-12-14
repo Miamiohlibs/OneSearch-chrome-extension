@@ -1,0 +1,41 @@
+name: Alpha release
+
+on:
+  push:
+    tags:
+      - 'v*-alpha*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: node tests/detect.test.mjs
+
+      - name: Stamp version from tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"        # 0.1.0-alpha.1
+          BASE="${TAG%%-*}"                 # 0.1.0
+          jq --arg v "$BASE" --arg n "$TAG" \
+            '.version=$v | .version_name=$n' manifest.json > m.tmp && mv m.tmp manifest.json
+
+      - name: Package
+        run: |
+          zip -r "onesearch-${GITHUB_REF_NAME}.zip" . \
+            -x ".git/*" ".github/*" "tests/*" "CLAUDE.md" "*.zip"
+
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "onesearch-${GITHUB_REF_NAME}.zip" \
+            --prerelease --generate-notes --title "$GITHUB_REF_NAME"
