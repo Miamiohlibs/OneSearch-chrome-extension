@@ -39,6 +39,16 @@ const cases = [
   // IEEE in-text citation numbers can't be searched
   ["[1]", "empty"],
   ["[2], [5]–[7]", "empty"],
+  // Vancouver / NLM journal article
+  ["Halpern SD, Ubel PA, Caplan AL. Solid-organ transplantation in HIV-infected patients. N Engl J Med. 2002 Jul 25;347(4):284-7.", "citation", "Solid-organ transplantation in HIV-infected patients", "Halpern"],
+  // Vancouver, numbered, et al.
+  ["1. Rose ME, Huerbin MB, Melick J, Marion DW, Palmer AM, Schiding JK, et al. Regulation of interstitial excitatory amino acid concentrations after cortical contusion injury. Brain Res. 2002;935(1-2):40-6.", "citation", "Regulation of interstitial excitatory amino acid concentrations", "Rose"],
+  // Vancouver book, single author with one initial
+  ["Smith J. Everyday memory and learning. 2nd ed. Chicago (IL): Academic Press; 2023.", "citation", "Everyday memory and learning", "Smith"],
+  // CSE name-year
+  ["Smith J, Jones KL. 2011. Wolf behavior in managed populations. J Mammal. 92(3):34–56.", "citation", "Wolf behavior in managed populations", "Smith"],
+  // CSE name-year with a surname particle
+  ["van der Berg R, Okafor CN. 2019a. Seed dispersal by frugivorous birds. Ecology. 100(4):e02654.", "citation", "Seed dispersal by frugivorous birds", "van der Berg"],
   // A plain sentence should stay keywords
   ["climate change adaptation in coastal cities", "keywords"],
 ];
