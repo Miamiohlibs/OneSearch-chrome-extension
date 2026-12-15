@@ -1,6 +1,6 @@
 # Miami OneSearch – Chrome extension (v0.1.1, alpha draft 2)
 
-Highlight a title, author, citation (APA, MLA, Chicago, IEEE, CSE, Vancouver), DOI or ISBN on any web page and search Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
+Highlight a title, author, citation (APA, MLA, Chicago, IEEE, CSE, Vancouver, ACS), DOI or ISBN on any web page and search Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
 
 ## Installation
 
@@ -27,7 +27,7 @@ When you highlight or copy text or a citation, the extension's javascript will s
 - DOI
 - ISBN
 - ISSN
-- citation — APA, MLA, Chicago, IEEE, CSE, and Vancouver: title + author as an advanced search
+- citation — APA, MLA, Chicago, IEEE, CSE, Vancouver, and ACS: title + author as an advanced search
 - citation keywords with years, volumes and pages removed
 - plain keywords.
 
