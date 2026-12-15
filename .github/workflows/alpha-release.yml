@@ -28,6 +28,10 @@ jobs:
           jq --arg v "$BASE" --arg n "$TAG" \
             '.version=$v | .version_name=$n' manifest.json > m.tmp && mv m.tmp manifest.json
 
+      # Mozilla's linter: fails the release on Firefox manifest/API errors (warnings are allowed).
+      - name: Lint for Firefox
+        run: npx --yes web-ext@8 lint --source-dir . --ignore-files "tests/**" "CLAUDE.md" "*.zip"
+
       - name: Package
         run: |
           zip -r "onesearch-${GITHUB_REF_NAME}.zip" . \
@@ -38,4 +42,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" "onesearch-${GITHUB_REF_NAME}.zip" \
-            --prerelease --generate-notes --title "$GITHUB_REF_NAME"
+            --prerelease --generate-notes --title "$GITHUB_REF_NAME" \
+            --notes "The zip works in Chrome (Load unpacked) and in Firefox 128+ (about:debugging → Load Temporary Add-on → manifest.json). See the README for steps."

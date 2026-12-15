@@ -29,5 +29,7 @@ for (const id of ["onlineOnly", "peerReviewed", "rememberPopup"]) {
 
 $("shortcuts").addEventListener("click", (e) => {
   e.preventDefault();
-  chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+  // Firefox 137+ opens its own shortcut manager; it can't open chrome:// pages.
+  if (chrome.commands?.openShortcutSettings) chrome.commands.openShortcutSettings();
+  else chrome.tabs.create({ url: "chrome://extensions/shortcuts" }).catch(() => {});
 });

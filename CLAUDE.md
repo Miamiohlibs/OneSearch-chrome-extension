@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Chrome extension (Manifest V3, plain JavaScript ES modules, no build step, no dependencies). It searches Miami University Libraries' OneSearch (Ex Libris Primo NDE) for text the user has highlighted. Results open in a new tab next to the current one.
+Browser extension for Chrome and Firefox (Manifest V3, plain JavaScript ES modules, no build step, no dependencies). It searches Miami University Libraries' OneSearch (Ex Libris Primo NDE) for text the user has highlighted. Results open in a new tab next to the current one.
 
 ## Commands
 
@@ -36,6 +36,8 @@ All three follow the same pipeline: **text → `analyze()` → plan → `buildSe
 - There is no `pfilter` format filter yet. A Crossref DOI lookup is planned for the next version.
 
 ## Constraints
+
+- One codebase and one `manifest.json` serve **Chrome and Firefox 128+**. Keep it that way: `background` lists both `service_worker` (Chrome) and `scripts` (Firefox; each browser ignores the other's key), and `browser_specific_settings.gecko.id` is `libwebservices@miamioh.edu`, which must never change once a signed build exists. Use only APIs both browsers support through the `chrome.*` namespace, and feature-detect anything Firefox-only or Chrome-only (e.g. `chrome.commands.openShortcutSettings` in `options/options.js`). Check with `npx web-ext lint --source-dir . --ignore-files ".atlas/**" "tests/**" CLAUDE.md`: errors fail the release workflow; the `service_worker`, `openShortcutSettings` and `data_collection_permissions` messages are expected. Firefox testers load the release zip from `about:debugging` (temporary, removed on restart) until signing is set up.
 
 - Permissions are limited to `contextMenus`, `storage`, `activeTab` and `scripting`, with **no host permissions**. Keep it that way.
 - The icons are placeholders and must not use University marks. The publisher (`author` in `manifest.json`) is still to be decided.

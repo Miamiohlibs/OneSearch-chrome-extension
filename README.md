@@ -1,8 +1,10 @@
-# Miami OneSearch – Chrome extension (v0.1.3, alpha draft 3)
+# Miami OneSearch – Chrome and Firefox extension (v0.1.3, alpha draft 3)
 
 Highlight a title, author, citation (APA, MLA, Chicago, IEEE, CSE, Vancouver, ACS), DOI or ISBN on any web page and search Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
 
 ## Installation
+
+### Chrome
 
 - From the [releases section](https://github.com/Miamiohlibs/OneSearch-chrome-extension/releases), download the zip file from the assets of the latest version
 - Unzip its contents to your desktop.
@@ -10,6 +12,16 @@ Highlight a title, author, citation (APA, MLA, Chicago, IEEE, CSE, Vancouver, AC
 - Turn on Developer mode (top right corner)
 - click Load unpacked (top left), and select the unzipped folder from your desktop.
 - Pin the extension so it's visible from all webpages/browser windows  (puzzle-piece icon → pin).
+
+### Firefox (128 or later)
+
+The same zip works in Firefox. Until the add-on is signed by Mozilla, it can only be loaded temporarily: **Firefox removes it every time it restarts**, so repeat these steps after each restart.
+
+- Download and unzip the latest release zip, as for Chrome.
+- In Firefox, go to `about:debugging#/runtime/this-firefox`.
+- Click **Load Temporary Add-on…** and select `manifest.json` inside the unzipped folder.
+- Pin it from the extensions (puzzle-piece) menu → gear icon → **Pin to Toolbar**.
+- To change the keyboard shortcuts, use the link on the extension's options page, or `about:addons` → gear icon → **Manage Extension Shortcuts**.
 
 ## Ways to search
 
@@ -71,4 +83,5 @@ tests/               node tests/detect.test.mjs  (not needed in the store packag
 - Adding the ability to search within iframes and apps embedded within your browser.
 - Adding ability to search other OhioLink libraries via a dropdown in settings.
 - Uploading the extension to the Google store for one-click installation. Potentially pushing extension to library computers automatically.
-- Create versions of this search for Firefox and Safari.
+- Sign the Firefox version with Mozilla so it installs permanently (unlisted signing in the release workflow, or a listing on addons.mozilla.org).
+- Create a version of this search for Safari.
