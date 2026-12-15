@@ -2,13 +2,18 @@
   "manifest_version": 3,
   "name": "Miami OneSearch",
   "short_name": "OneSearch",
-  "version": "0.1.0",
-  "version_name": "0.1.0-alpha.1",
+  "version": "0.1.1",
+  "version_name": "0.1.1-alpha.2",
   "description": "Highlight a title, author, citation, or DOI on any page and search Miami University Libraries' OneSearch.",
   "author": "Miami University Libraries",
   "homepage_url": "https://www.lib.miamioh.edu/",
   "minimum_chrome_version": "116",
-  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -26,11 +31,15 @@
   "options_page": "options/options.html",
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+O" },
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
       "description": "Open the OneSearch popup"
     },
     "search-selection": {
-      "suggested_key": { "default": "Alt+Shift+L" },
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
       "description": "Search OneSearch for the selected text"
     }
   },
