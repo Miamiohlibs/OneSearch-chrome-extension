@@ -27,7 +27,7 @@ When you highlight or copy text or a citation, the extension's javascript will s
 - DOI
 - ISBN
 - ISSN
-- citation — APA, MLA, Chicago: title + author as an advanced search
+- citation — APA, MLA, Chicago, IEEE, CSE, and Vancouver: title + author as an advanced search
 - citation keywords with years, volumes and pages removed
 - plain keywords.
 
