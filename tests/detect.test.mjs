@@ -26,6 +26,19 @@ const cases = [
   ["Smith, John. \"The History of Ohio Canals.\" Ohio History Journal 45, no. 2 (1998): 112-130.", "citation", "The History of Ohio Canals", "Smith"],
   // APA with n.d.
   ["Miami University Libraries. (n.d.). Special collections and university archives. Retrieved from https://www.lib.miamioh.edu/", "citation", "Special collections and university archives"],
+  // IEEE book
+  ["[1] J. Smith, Everyday Memory and Learning. Chicago, IL, USA: Academic Press, 2023.", "citation", "Everyday Memory and Learning", "Smith"],
+  // IEEE journal article
+  ["[2] H. Frank, \"Wolves, Dogs, Rearing and Reinforcement,\" Behav. Genet., vol. 41, no. 6, pp. 830–839, 2011.", "citation", "Wolves, Dogs, Rearing and Reinforcement", "Frank"],
+  // IEEE book with hyphenated initials and edition
+  ["[4] W.-K. Chen, Linear Networks and Systems, 2nd ed. Belmont, CA, USA: Wadsworth, 1993.", "citation", "Linear Networks and Systems", "Chen"],
+  // IEEE book, three authors with "and"
+  ["[5] B. Klaus, P. Horn, and R. van der Berg, Robot Vision. Cambridge, MA, USA: MIT Press, 1986.", "citation", "Robot Vision", "Klaus"],
+  // IEEE conference paper, et al., no reference number
+  ["S. Zhang et al., \"Deep residual learning for image recognition,\" in Proc. IEEE Conf. Comput. Vis. Pattern Recognit., 2016, pp. 770–778.", "citation", "Deep residual learning for image recognition", "Zhang"],
+  // IEEE in-text citation numbers can't be searched
+  ["[1]", "empty"],
+  ["[2], [5]–[7]", "empty"],
   // A plain sentence should stay keywords
   ["climate change adaptation in coastal cities", "keywords"],
 ];
