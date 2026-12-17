@@ -1,4 +1,4 @@
-# Miami OneSearch – Chrome and Firefox extension (v0.1.5, alpha draft 5)
+# Miami OneSearch – Chrome and Firefox extension (v0.2.0, alpha draft 6)
 
 Highlight a title, author, citation (APA, MLA, Chicago, IEEE, CSE, Vancouver, ACS), DOI or ISBN on any web page and search Miami University Libraries' OneSearch (Primo NDE). Results open in a new tab.
 
