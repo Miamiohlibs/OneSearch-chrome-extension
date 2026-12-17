@@ -16,7 +16,7 @@ Browser extension for Chrome and Firefox (Manifest V3, plain JavaScript ES modul
 
 There are three entry points, all built on the same `lib/` modules:
 - `background.js`: the service worker (`"type": "module"`). It builds the right-click submenu on install/startup and handles the `search-selection` command (Alt+Shift+L). `_execute_action` (Alt+Shift+O) opens the popup and is handled by Chrome.
-- `popup/popup.js`: reads the selection into a textarea, shows a live "Will search: …" preview from `analyze()`, and lets the user choose mode, scope and filters.
+- `popup/popup.js`: reads the selection into a textarea, shows a live "Will search: …" preview from `analyze()`, and lets the user choose mode, scope, filters and resource type.
 - `options/options.js`: edits the settings stored in `chrome.storage.sync`.
 
 All three follow the same pipeline: **text → `analyze()` → plan → `buildSearchUrl()` → `chrome.tabs.create`**.
@@ -33,7 +33,7 @@ All three follow the same pipeline: **text → `analyze()` → plan → `buildSe
 - `pcAvailability=true` is the correct spelling (the website's `SearchBox.astro` has the typo `pcAvailabilty`).
 - Filters: `facet=tlevel,include,online_resources` and `facet=tlevel,include,peer_reviewed`.
 - "Everything" deliberately uses `search_scope=MyInst_and_CI` (to match the library website), not NDE's `everythingPlus`.
-- There is no `pfilter` format filter yet. A Crossref DOI lookup is planned for the next version.
+- Resource type (popup only, "Limit results to..."): `facet=rtype,include,books|articles|videos`, from the `RESOURCE_TYPES` table in `lib/primo.js`; "All Formats" (`any`, the default) adds nothing. The website sends `pfilter=rtype,exact,…` instead; the `facet` form is **not yet verified** on the live site, so if it doesn't filter, switch to `pfilter` there. A Crossref DOI lookup is planned for the next version.
 
 ## Constraints
 

@@ -1,4 +1,4 @@
-import { SCOPES, buildSearchUrl, getScope } from "../lib/primo.js";
+import { SCOPES, RESOURCE_TYPES, DEFAULT_RESOURCE_TYPE, buildSearchUrl, getScope } from "../lib/primo.js";
 import { analyze } from "../lib/detect.js";
 import { getSettings, saveSettings } from "../lib/settings.js";
 import { readSelection } from "../lib/selection.js";
@@ -11,11 +11,13 @@ const els = {
   scope: $("scope"),
   onlineOnly: $("onlineOnly"),
   peerReviewed: $("peerReviewed"),
+  resourceType: $("resourceType"),
   detected: $("detected"),
   go: $("go"),
 };
 
 for (const s of SCOPES) els.scope.add(new Option(s.label, s.id));
+for (const t of RESOURCE_TYPES) els.resourceType.add(new Option(t.label, t.id));
 
 function describe() {
   const plan = analyze(els.terms.value, els.mode.value);
@@ -34,6 +36,9 @@ async function init() {
   els.scope.value = getScope(last.defaultScope).id;
   els.onlineOnly.checked = !!last.onlineOnly;
   els.peerReviewed.checked = !!last.peerReviewed;
+  els.resourceType.value = RESOURCE_TYPES.some((t) => t.id === last.resourceType)
+    ? last.resourceType
+    : DEFAULT_RESOURCE_TYPE;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   globalThis.currentTab = tab;
@@ -67,6 +72,7 @@ els.form.addEventListener("submit", async (e) => {
     scopeId: els.scope.value,
     onlineOnly: els.onlineOnly.checked,
     peerReviewed: els.peerReviewed.checked,
+    resourceType: els.resourceType.value,
   });
   if (!url) return;
 
@@ -77,6 +83,7 @@ els.form.addEventListener("submit", async (e) => {
         defaultScope: els.scope.value,
         onlineOnly: els.onlineOnly.checked,
         peerReviewed: els.peerReviewed.checked,
+        resourceType: els.resourceType.value,
       },
     });
   }
